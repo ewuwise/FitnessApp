@@ -1,0 +1,714 @@
+## **Project Structure:**
+```
+FitnessApp/
+├── App.js
+├── components/
+│   └── FitnessWorld.js
+├── package.json
+├── .gitignore
+├── README.md
+└── (other generated files)
+```
+
+## **1. App.js**
+```javascript
+import React from 'react';
+import { SafeAreaView, StatusBar } from 'react-native';
+import FitnessWorld from './components/FitnessWorld';
+
+export default function App() {
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: 'black' }}>
+      <StatusBar barStyle="light-content" backgroundColor="black" />
+      <FitnessWorld />
+    </SafeAreaView>
+  );
+}
+```
+
+## **2. components/FitnessWorld.js**
+```javascript
+import React from 'react';
+import {
+  ScrollView,
+  View,
+  Text,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+  FlatList,
+  Alert
+} from 'react-native';
+
+const FitnessWorld = () => {
+  // Data for Popular Workout Plans
+  const PopularworkoutPlans = [
+    {
+      id: '1',
+      title: 'Full Body Blast',
+      description: 'Complete workout targeting all major muscle groups',
+      duration: '45 mins',
+      imageUrl: 'https://images.unsplash.com/photo-1536922246289-88c42f957773?q=80&w=1980&auto=format&fit=crop'
+    },
+    {
+      id: '2',
+      title: 'HIIT Cardio',
+      description: 'High intensity interval training for fat burning',
+      duration: '30 mins',
+      imageUrl: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop'
+    },
+    {
+      id: '3',
+      title: 'Core Strength',
+      description: 'Target abdominal and lower back muscles',
+      duration: '35 mins',
+      imageUrl: 'https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?q=80&w=2070&auto=format&fit=crop'
+    },
+    {
+      id: '4',
+      title: 'Leg Day Power',
+      description: 'Build lower body strength and endurance',
+      duration: '50 mins',
+      imageUrl: 'https://images.unsplash.com/photo-1549060279-7e168fce7090?q=80&w=2070&auto=format&fit=crop'
+    }
+  ];
+
+  // Data for Intense Workout Plans
+  const IntenseWorkoutPlans = [
+    {
+      id: '5',
+      title: 'CrossFit Challenge',
+      description: 'Extreme full-body functional training',
+      duration: '60 mins',
+      imageUrl: 'https://images.unsplash.com/photo-1534367507877-0edd93bd013b?q=80&w=2070&auto=format&fit=crop'
+    },
+    {
+      id: '6',
+      title: 'Heavy Lifting',
+      description: 'Powerlifting focused strength training',
+      duration: '75 mins',
+      imageUrl: 'https://images.unsplash.com/photo-1534367507877-0edd93bd013b?q=80&w=2070&auto=format&fit=crop'
+    },
+    {
+      id: '7',
+      title: 'Marathon Prep',
+      description: 'Endurance training for long distance running',
+      duration: '90 mins',
+      imageUrl: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070&auto=format&fit=crop'
+    },
+    {
+      id: '8',
+      title: 'Spartan Race',
+      description: 'Obstacle course race preparation',
+      duration: '80 mins',
+      imageUrl: 'https://images.unsplash.com/photo-1598974357801-cbca100e5d10?q=80&w=2070&auto=format&fit=crop'
+    }
+  ];
+
+  // Practice Exercise: Beginner and Intermediate Plans
+  const BeginnerPlan = [
+    {
+      id: '9',
+      title: 'Basic Strength',
+      description: 'Foundational exercises for beginners',
+      duration: '30 mins',
+      imageUrl: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop'
+    },
+    {
+      id: '10',
+      title: 'Gentle Yoga',
+      description: 'Basic yoga poses for flexibility',
+      duration: '25 mins',
+      imageUrl: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1999&auto=format&fit=crop'
+    }
+  ];
+
+  const IntermediatePlan = [
+    {
+      id: '11',
+      title: 'Muscle Building',
+      description: 'Hypertrophy focused training',
+      duration: '55 mins',
+      imageUrl: 'https://images.unsplash.com/photo-1534367507877-0edd93bd013b?q=80&w=2070&auto=format&fit=crop'
+    },
+    {
+      id: '12',
+      title: 'Advanced Cardio',
+      description: 'Intermediate level cardiovascular training',
+      duration: '40 mins',
+      imageUrl: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070&auto=format&fit=crop'
+    }
+  ];
+
+  // Render function for workout cards
+  const renderWorkout = ({ item }) => (
+    <View style={styles.workoutCard}>
+      <Image source={{ uri: item.imageUrl }} style={styles.workoutImage} />
+      <Text style={styles.workoutTitle}>{item.title}</Text>
+      <Text style={styles.workoutDescp}>{item.description}</Text>
+      <Text style={styles.workoutDescp} testID="workoutDescp">Duration: {item.duration}</Text>
+      <TouchableOpacity 
+        style={styles.joinButton} 
+        onPress={() => Alert.alert('Joined', `You've joined ${item.title}!`)}
+      >
+        <Text style={styles.buttonText}>Join Now</Text>
+      </TouchableOpacity>
+    </View>
+  );
+
+  return (
+    <ScrollView style={styles.container}>
+      {/* Fitness Journey Section */}
+      <View style={styles.section}>
+        <Text style={styles.header}>Start Your Fitness Journey</Text>
+        <Text style={styles.workoutDescp}>
+          Welcome to join fitness journey, where every rep brings you closer to your best self. 
+          Let's crush your fitness goals together!
+        </Text>
+        <Text style={styles.headerbenefit}>Benefits of Our Fitness Programs</Text>
+        <Text style={styles.text}>• Build muscle strength</Text>
+        <Text style={styles.text}>• Improve cardiovascular health</Text>
+        <Text style={styles.text}>• Increase flexibility and balance</Text>
+        <Text style={styles.text}>• Mental clarity and focus</Text>
+      </View>
+
+      {/* Featured Training Types Section */}
+      <View style={styles.section}>
+        <Text style={styles.header}>Featured Training Types</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          <View style={styles.trainingTypeCard}>
+            <Image 
+              source={{ uri: 'https://images.unsplash.com/photo-1589579234096-25cb6b83e021?q=80&w=1887&auto=format&fit=crop' }} 
+              style={styles.trainingImage} 
+            />
+            <Text style={styles.trainingTitle}>Strength Training</Text>
+          </View>
+          <View style={styles.trainingTypeCard}>
+            <Image 
+              source={{ uri: 'https://images.unsplash.com/photo-1689876593463-6678f2e8d4f2?q=80&w=2070&auto=format&fit=crop' }} 
+              style={styles.trainingImage} 
+            />
+            <Text style={styles.trainingTitle}>Cardio</Text>
+          </View>
+          <View style={styles.trainingTypeCard}>
+            <Image 
+              source={{ uri: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1999&auto=format&fit=crop' }} 
+              style={styles.trainingImage} 
+            />
+            <Text style={styles.trainingTitle}>Yoga</Text>
+          </View>
+          <View style={styles.trainingTypeCard}>
+            <Image 
+              source={{ uri: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop' }} 
+              style={styles.trainingImage} 
+            />
+            <Text style={styles.trainingTitle}>HIIT</Text>
+          </View>
+        </ScrollView>
+      </View>
+
+      {/* Popular Workout Plans Section */}
+      <View style={styles.section}>
+        <Text style={styles.header}>Popular Workout Plans</Text>
+        <FlatList
+          data={PopularworkoutPlans}
+          renderItem={renderWorkout}
+          keyExtractor={(item) => item.id}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+        />
+      </View>
+
+      {/* Intense Workout Plans Section */}
+      <View style={styles.section}>
+        <Text style={styles.header}>Intense Workout Plans</Text>
+        <FlatList
+          data={IntenseWorkoutPlans}
+          renderItem={renderWorkout}
+          keyExtractor={(item) => item.id}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+        />
+      </View>
+
+      {/* Practice Exercise: Beginner's Workout Plan Section */}
+      <View style={styles.section}>
+        <Text style={styles.header}>Beginner's Workout Plan</Text>
+        <FlatList
+          data={BeginnerPlan}
+          renderItem={renderWorkout}
+          keyExtractor={(item) => item.id}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+        />
+      </View>
+
+      {/* Practice Exercise: Intermediate Workout Plan Section */}
+      <View style={styles.section}>
+        <Text style={styles.header}>Intermediate Workout Plan</Text>
+        <FlatList
+          data={IntermediatePlan}
+          renderItem={renderWorkout}
+          keyExtractor={(item) => item.id}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+        />
+      </View>
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: 'black',
+  },
+  section: {
+    marginBottom: 30,
+  },
+  header: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 15,
+    color: '#ff7f00',
+  },
+  headerbenefit: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    marginTop: 15,
+    marginBottom: 10,
+    color: 'white',
+  },
+  text: {
+    fontSize: 16,
+    marginBottom: 8,
+    color: '#fff',
+    lineHeight: 24,
+  },
+  workoutDescp: {
+    textAlign: 'center',
+    fontSize: 16,
+    marginBottom: 8,
+    color: '#fff',
+    lineHeight: 22,
+  },
+  trainingTypeCard: {
+    marginRight: 20,
+    width: 150,
+    alignItems: 'center',
+    backgroundColor: '#1a1a1a',
+    padding: 15,
+    borderRadius: 15,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  trainingImage: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    marginBottom: 10,
+  },
+  trainingTitle: {
+    marginTop: 10,
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#4caf50',
+    textAlign: 'center',
+  },
+  workoutCard: {
+    marginRight: 20,
+    width: 250,
+    padding: 15,
+    borderColor: '#333',
+    borderWidth: 1,
+    borderRadius: 15,
+    backgroundColor: '#1a1a1a',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  workoutImage: {
+    width: '100%',
+    height: 150,
+    borderRadius: 10,
+    marginBottom: 15,
+  },
+  workoutTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginTop: 10,
+    color: '#fff',
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  joinButton: {
+    marginTop: 15,
+    backgroundColor: '#ff7f00',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    alignItems: 'center',
+    shadowColor: '#ff7f00',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  buttonText: {
+    color: '#fff',
+    fontWeight: 'bold',
+    fontSize: 16,
+    textAlign: 'center',
+  },
+});
+
+export default FitnessWorld;
+```
+
+## **3. package.json**
+```json
+{
+  "name": "FitnessApp",
+  "version": "1.0.0",
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web"
+  },
+  "dependencies": {
+    "expo": "~49.0.0",
+    "expo-status-bar": "~1.6.0",
+    "react": "18.2.0",
+    "react-native": "0.72.6",
+    "react-native-web": "~0.19.6"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0"
+  },
+  "private": true
+}
+```
+
+## **4. .gitignore** (Create this file)
+```
+# Dependencies
+node_modules/
+.expo/
+.expo-shared/
+
+# Production
+build/
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# Dependency directories
+jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variables file
+.env
+.env.test
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+
+# next.js build output
+.next
+
+# nuxt.js build output
+.nuxt
+
+# vuepress build output
+.vuepress/dist
+
+# Serverless directories
+.serverless/
+
+# FuseBox cache
+.fusebox/
+
+# DynamoDB Local files
+.dynamodb/
+
+# TernJS port file
+.tern-port
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Expo
+.expo/
+```
+
+## **5. README.md** (This will be created by GitHub, but here's a template)
+```markdown
+# FitnessApp 🏋️‍♂️
+
+A React Native mobile fitness application showcasing various workout plans and training types with horizontal scrollable lists.
+
+![Fitness App Screenshot](https://via.placeholder.com/800x450/333/fff?text=Fitness+App+Preview)
+
+## Features
+- 🏋️ **Featured Training Types** - Strength, Cardio, Yoga, HIIT
+- 📱 **Horizontal Scrollable Lists** - Popular, Intense, Beginner, Intermediate workouts
+- 🎨 **Modern UI** - Dark theme with orange accents
+- 🖼️ **High-Quality Images** - Workout images from Unsplash
+- 🔄 **Interactive Elements** - Join buttons with alerts
+- 📱 **Responsive Design** - Works on all screen sizes
+- 🚀 **React Native** - Cross-platform iOS & Android
+
+## Live Demo
+Try it on Expo Snack: [FitnessApp on Expo](https://snack.expo.dev/@github/ewuwise/FitnessApp)
+
+## Screenshots
+*(Add screenshots of your app here)*
+
+## Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/ewuwise/FitnessApp.git
+
+# Navigate to project
+cd FitnessApp
+
+# Install dependencies
+npm install
+
+# Run the app
+npm run web
+# or for mobile
+npm run android
+npm run ios
+```
+
+## Project Structure
+```
+FitnessApp/
+├── App.js              # Main application component
+├── components/
+│   └── FitnessWorld.js # Main fitness component with all logic
+├── package.json        # Dependencies and scripts
+├── .gitignore         # Git ignore rules
+└── README.md          # This file
+```
+
+## Learning Objectives
+- ✅ Using React Native core components (ScrollView, FlatList, TouchableOpacity)
+- ✅ Implementing horizontal scrolling lists
+- ✅ Styling with StyleSheet API
+- ✅ Handling user interactions with buttons
+- ✅ Creating responsive layouts with Flexbox
+- ✅ Organizing content into sections
+- ✅ Passing data to reusable components
+
+## Technologies Used
+- **React Native** - Mobile app framework
+- **JavaScript (ES6+)** - Programming language
+- **Expo** - Development platform
+- **StyleSheet** - React Native styling system
+- **Git & GitHub** - Version control
+
+## Components Breakdown
+1. **ScrollView** - Main vertical scrolling container
+2. **FlatList** - Horizontal lists for workout plans
+3. **TouchableOpacity** - Interactive join buttons
+4. **Image** - Display workout images
+5. **Text** - Content display
+6. **View** - Layout containers
+
+## Data Structure
+```javascript
+const workoutPlan = {
+  id: '1',
+  title: 'Workout Name',
+  description: 'Workout description',
+  duration: '45 mins',
+  imageUrl: 'https://...'
+}
+```
+
+## Styling Features
+- Dark theme with #ff7f00 (orange) accents
+- Card-based design with shadows
+- Consistent spacing and typography
+- Responsive images with proper aspect ratios
+- Interactive button states
+
+## How to Use
+1. Scroll vertically to see different sections
+2. Scroll horizontally within each workout section
+3. Tap "Join Now" to join a workout plan
+4. Explore different training types
+
+## Future Enhancements
+- [ ] User authentication
+- [ ] Workout tracking
+- [ ] Progress charts
+- [ ] Video demonstrations
+- [ ] Social sharing
+- [ ] Push notifications
+
+## Contributing
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+## License
+MIT License - see LICENSE file for details
+
+## Author
+**ewuwise**
+- GitHub: [@ewuwise](https://github.com/ewuwise)
+
+## Acknowledgments
+- Images from [Unsplash](https://unsplash.com)
+- Icons from [Font Awesome](https://fontawesome.com)
+- Built with [React Native](https://reactnative.dev)
+
+---
+⭐ Star this repo if you found it helpful!
+```
+
+## **6. LICENSE** (Will be created by GitHub when you select MIT license)
+```text
+MIT License
+
+Copyright (c) 2024 ewuwise
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## **How to Create These Files:**
+
+1. **Create the project folder:**
+```bash
+mkdir FitnessApp
+cd FitnessApp
+mkdir components
+```
+
+2. **Create each file:**
+```bash
+# Create App.js
+echo 'import React from "react";
+import { SafeAreaView, StatusBar } from "react-native";
+import FitnessWorld from "./components/FitnessWorld";
+
+export default function App() {
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: "black" }}>
+      <StatusBar barStyle="light-content" backgroundColor="black" />
+      <FitnessWorld />
+    </SafeAreaView>
+  );
+}' > App.js
+
+# Create components/FitnessWorld.js
+echo '[paste the entire FitnessWorld.js content here]' > components/FitnessWorld.js
+
+# Create package.json
+echo '{
+  "name": "FitnessApp",
+  "version": "1.0.0",
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web"
+  },
+  "dependencies": {
+    "expo": "~49.0.0",
+    "expo-status-bar": "~1.6.0",
+    "react": "18.2.0",
+    "react-native": "0.72.6",
+    "react-native-web": "~0.19.6"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0"
+  },
+  "private": true
+}' > package.json
+```
+
+## **Complete Folder Structure After Creation:**
+
+```
+FitnessApp/
+├── App.js
+├── components/
+│   └── FitnessWorld.js
+├── package.json
+├── .gitignore
+├── README.md
+├── LICENSE
+└── node_modules/ (will be created after npm install)
+```
+
